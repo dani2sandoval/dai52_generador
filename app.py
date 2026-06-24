@@ -162,9 +162,30 @@ if archivo_bodega and archivo_farmacia:
 
                 resultado["FECHA_FINAL"] = resultado["FECHA_FINAL"].dt.strftime("%d/%m/%Y")
 
+                # Convertir código a número para ordenar correctamente
+                resultado["CODIGO_NUM"] = pd.to_numeric(
+                    resultado["CODIGO"],
+                    errors="coerce"
+                )
+                
                 resultado = resultado.sort_values(
-                    by=["CODIGO", "LOTE"]
+                    by=[
+                        "CODIGO_NUM",
+                        "FECHA_FINAL",
+                        "LOTE"
+                    ],
+                    ascending=[
+                        True,
+                        True,
+                        True
+                    ]
                 ).reset_index(drop=True)
+                
+                # Eliminar columna auxiliar
+                resultado = resultado.drop(
+                    columns=["CODIGO_NUM"],
+                    errors="ignore"
+                )
 
                 resultado.insert(
                     0,
