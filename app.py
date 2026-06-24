@@ -78,7 +78,6 @@ def normalizar_lote(valor):
         return ""
     return str(valor).strip().upper()
 
-
 def preparar_inventario(df):
     col_codigo = buscar_columna(df, ["COD ARTICULO", "CÓD ARTICULO", "CODIGO", "CÓDIGO", "COD"])
     col_lote = buscar_columna(df, ["NO LOTE", "LOTE"])
