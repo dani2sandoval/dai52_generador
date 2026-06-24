@@ -23,17 +23,36 @@ archivo_farmacia = st.sidebar.file_uploader(
 
 
 def leer_excel_limpio(archivo, palabras_clave):
-    df_sucio = pd.read_excel(archivo, header=None)
+    df_sucio = pd.read_excel(
+        archivo,
+        header=None,
+        keep_default_na=False
+    )
+
     fila_encabezado = 0
 
     for i, fila in df_sucio.iterrows():
-        fila_texto = [str(x).strip().upper() for x in fila.dropna()]
+        fila_texto = [
+            str(x).strip().upper()
+            for x in fila
+            if str(x).strip() != ""
+        ]
+
         if any(any(p in columna for p in palabras_clave) for columna in fila_texto):
             fila_encabezado = i
             break
 
-    df = pd.read_excel(archivo, skiprows=fila_encabezado)
-    df.columns = [str(c).strip().upper().replace("\n", " ") for c in df.columns]
+    df = pd.read_excel(
+        archivo,
+        skiprows=fila_encabezado,
+        keep_default_na=False
+    )
+
+    df.columns = [
+        str(c).strip().upper().replace("\n", " ")
+        for c in df.columns
+    ]
+
     return df
 
 
